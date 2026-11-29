@@ -1,0 +1,6 @@
+#!/bin/bash
+# SUDO_ASKPASS for TuneVPN: sudo runs this only when Touch ID (pam_tid) is not
+# available or was declined, and reads the password from stdout.
+exec /usr/bin/osascript \
+    -e 'display dialog "TuneVPN needs your administrator password to change the VPN tunnel." default answer "" with hidden answer with title "TuneVPN" with icon caution buttons {"Cancel", "OK"} default button "OK"' \
+    -e 'text returned of result' 2>/dev/null

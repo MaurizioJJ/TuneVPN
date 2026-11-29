@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+*.xcuserstate
+
+# Xcode and Swift Package Manager
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Local signing and credentials
+*.mobileprovision
+*.p12
+*.p8
+*.cer
+*.key
+*.env
+.env.*
+!.env.example
