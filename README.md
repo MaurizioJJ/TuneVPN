@@ -53,8 +53,8 @@ a streaming app can use the VPN while your browser, mail and backups do not.
    ```
 
    No Homebrew yet? Install it first from [brew.sh](https://brew.sh).
-2. Download `TuneVPN.dmg` from the
-   [Releases page](https://github.com/MaurizioJJ/TuneVPN/releases), open it,
+2. Download [`TuneVPN.dmg`](https://github.com/MaurizioJJ/TuneVPN/releases/latest/download/TuneVPN.dmg)
+   (all versions: [Releases page](https://github.com/MaurizioJJ/TuneVPN/releases)), open it,
    and drag **TuneVPN** into **Applications**.
 3. Open TuneVPN from Applications. macOS says it cannot check the app,
    because the app is not notarized by Apple. Click **Done**, then open
