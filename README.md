@@ -14,6 +14,7 @@ a streaming app can use the VPN while your browser, mail and backups do not.
 - [Install](#install)
 - [Connect your VPN account](#connect-your-vpn-account)
 - [Everyday use](#everyday-use)
+- [Updates](#updates)
 - [Permissions after an update](#permissions-after-an-update)
 - [What it puts on your Mac](#what-it-puts-on-your-mac)
 - [Uninstall](#uninstall)
@@ -127,6 +128,19 @@ Other things in the menu:
 
 To move an app back to your normal connection, quit it and open it again
 normally.
+
+## Updates
+
+The app checks the GitHub releases once a day. When a new version is available, the menu shows **Install Update**. Open the TuneVPN menu and click the download arrow at the bottom for these controls:
+
+- **Check for Updates** checks now and asks before it installs.
+- **Update Automatically** installs new versions without asking. The app then restarts. It is off by default.
+
+An update downloads the release DMG, checks that it holds this app with a valid signature, replaces the app in its folder, and restarts it. Only the downloaded app checks for updates. An app built from source does not.
+
+TuneVPN does not update while the VPN is connected or an app runs in it. It updates at the next check after you disconnect.
+
+Versions before 0.2.1 cannot update themselves. Install 0.2.1 by hand once.
 
 ## Permissions after an update
 

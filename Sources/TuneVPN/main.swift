@@ -72,6 +72,16 @@ final class TuneVPNModel: ObservableObject {
         self.engine = engine
         applications = AppList().applications()
         checkHelper()
+        // An update restarts TuneVPN: never while the VPN or a routed app runs.
+        Updater.shared.restartBlocker = { [weak self] in
+            // No VPN group yet (never connected) means no routed apps: nil counts as none.
+            guard let self, self.status.connection == .disconnected,
+                  self.routedProcessIDs?.isEmpty ?? true else {
+                return "Disconnect the VPN and quit the apps in it first. TuneVPN updates at the next check."
+            }
+            return nil
+        }
+        Updater.shared.start()
         // Watch in the background too, so the tunnel closes after the last
         // routed app quits even while the menu is closed.
         Task { [weak self] in
@@ -491,6 +501,7 @@ enum TuneVPNAbout {
 
 private struct TuneVPNMenu: View {
     @ObservedObject var model: TuneVPNModel
+    @ObservedObject private var updater = Updater.shared
     @AppStorage("exitCardExpanded") private var exitExpanded = false
     @State private var cardsHeight: CGFloat = 300
     @State private var windowHeight: CGFloat = 0
@@ -996,6 +1007,14 @@ private struct TuneVPNMenu: View {
                 .buttonStyle(.plain)
                 .disabled(model.isWorking)
                 Spacer(minLength: 4)
+                if updater.isEnabled {
+                    footerIcon(updater.available == nil ? "arrow.down.circle" : "arrow.down.circle.fill",
+                               help: updater.available.map { "TuneVPN \($0.version) is available" } ?? "Updates") {
+                        let menu = NSMenu()
+                        Updater.shared.addMenuItems(to: menu)
+                        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+                    }
+                }
                 footerIcon("questionmark.circle", help: "Open the TuneVPN documentation on GitHub") {
                     NSWorkspace.shared.open(TuneVPNAbout.documentationURL)
                 }

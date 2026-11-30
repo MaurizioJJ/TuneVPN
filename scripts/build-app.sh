@@ -24,6 +24,8 @@ if [[ "$EDITION" == private ]] && ! /usr/bin/security find-identity -v -p codesi
     exit 1
 fi
 
+CHECK="$(mktemp -d)/updater-check"
+swiftc -parse-as-library "$REPO_ROOT/Sources/TuneVPN/Updater.swift" "$SCRIPT_DIR/UpdaterCheck.swift" -o "$CHECK" && "$CHECK"
 swift build --configuration release --scratch-path "$BUILD_ROOT" --package-path "$REPO_ROOT"
 BIN_PATH="$(swift build --configuration release --scratch-path "$BUILD_ROOT" --package-path "$REPO_ROOT" --show-bin-path)"
 
@@ -37,6 +39,8 @@ cp "$REPO_ROOT/Resources/Info.plist" "$APP_PATH/Contents/Info.plist"
 COMMIT="$(git -C "$REPO_ROOT" rev-parse --short HEAD)"
 /usr/bin/plutil -replace CFBundleVersion -string "$(git -C "$REPO_ROOT" rev-list --count HEAD)" "$APP_PATH/Contents/Info.plist"
 /usr/bin/plutil -replace TuneVPNCommit -string "$COMMIT" "$APP_PATH/Contents/Info.plist"
+# The download build updates itself from the GitHub releases.
+if [[ "$EDITION" == public ]]; then /usr/bin/plutil -insert UpdateRepo -string MaurizioJJ/TuneVPN "$APP_PATH/Contents/Info.plist"; fi
 cp "$REPO_ROOT/Resources/nohup-compat.sh" "$APP_PATH/Contents/Resources/nohup-compat.sh"
 install -m 755 "$REPO_ROOT/Resources/tunevpn-askpass" "$APP_PATH/Contents/Resources/tunevpn-askpass"
 if [[ "$EDITION" == private ]]; then
